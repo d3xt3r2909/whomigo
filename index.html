@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/whomigo/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Whomigo">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Whomigo</title>
+  <style>
+    html, body { margin: 0; background: #090e17; }
+    #whomigo-splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 24px; color: #f8f2ed; font-family: system-ui, sans-serif; text-align: center; background: radial-gradient(ellipse at 50% 58%, #222236 0%, #0c111b 55%, #080c14 100%); transition: opacity .45s ease; }
+    #whomigo-splash.done { opacity: 0; pointer-events: none; }
+    #whomigo-splash .mark { color: #eac39f; font-size: 15px; letter-spacing: .22em; font-weight: 800; }
+    #whomigo-splash h1 { font-size: clamp(30px, 5vw, 58px); letter-spacing: -.04em; margin: 22px 0 12px; }
+    #whomigo-splash p { color: #adb2c3; font-size: clamp(15px, 2vw, 19px); }
+    #whomigo-splash .universe { position: relative; width: 112px; height: 112px; margin: 0 auto 24px; display: grid; place-items: center; }
+    #whomigo-splash .orbit { position: absolute; inset: 3px; border: 1px solid rgba(164, 220, 203, .55); border-radius: 50%; animation: orbit 9s linear infinite; }
+    #whomigo-splash .orbit:after { content: ''; position: absolute; background: #ffd09b; box-shadow: 0 0 14px #ffd09b; border-radius: 50%; width: 9px; height: 9px; top: 12px; left: 12px; }
+    #whomigo-splash .logo { width: 62px; height: 62px; filter: drop-shadow(0 0 15px rgba(255,208,155,.25)); }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #whomigo-splash { transition: none; } #whomigo-splash .orbit { animation: none; } }
+  </style>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <div id="whomigo-splash" role="status" aria-live="polite">
+    <div><div class="universe" aria-label="Whomigo"><div class="orbit" aria-hidden="true"></div><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15 C9 17 11 30 17 31 C21 32 22 22 25 22 C28 22 30 32 34 31 C39 30 40 19 43 15" fill="none" stroke="#ffd09b" stroke-width="2.4" stroke-linecap="round"/><g fill="#ffd09b"><circle cx="6" cy="15" r="3.5"/><circle cx="25" cy="22" r="3.5"/><circle cx="43" cy="15" r="3.5"/></g><g fill="#a4dccb"><circle cx="17" cy="31" r="2.2"/><circle cx="34" cy="31" r="2.2"/></g></svg></div><div class="mark" id="splash-tagline">GOOD PEOPLE, CLOSER</div><h1 id="splash-title">Trust travels through people.</h1><p id="splash-subtitle">Find local people recommended by people you know.</p></div>
+  </div>
+  <script>
+    (() => {
+      const lang = (navigator.language || 'en').slice(0, 2);
+      const copy = {de: ['GUTE MENSCHEN, GANZ NAH', 'Vertrauen verbindet Menschen.', 'Entdecke lokale Empfehlungen von Menschen, die du kennst.'], bs: ['DOBRI LJUDI, BLIŽE', 'Povjerenje povezuje ljude.', 'Pronađi ljude koje preporučuju ljudi koje poznaješ.']}[lang];
+      if (copy) ['splash-tagline', 'splash-title', 'splash-subtitle'].forEach((id, i) => { document.getElementById(id).textContent = copy[i]; });
+      window.addEventListener('flutter-first-frame', () => { const splash = document.getElementById('whomigo-splash'); splash.classList.add('done'); setTimeout(() => splash.remove(), 500); }, {once: true});
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
